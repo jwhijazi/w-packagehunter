@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="system">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>PackageHunter — Every package on your Mac, in one place</title>
+<meta name="description" content="PackageHunter discovers every global npm and Bun package, Homebrew formula, Rust binary, uv tool, Swift checkout and shell command on your Mac — then updates or removes them safely, with an AI assistant that explains but never acts." />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#06B6D4" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0B0B0D" media="(prefers-color-scheme: dark)" />
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content="PackageHunter — Every package on your Mac, in one place" />
+<meta property="og:description" content="A native macOS package manager that sees all your silos: npm, Bun, Homebrew, Rust, Python, Swift, shell commands and GUI apps." />
+<meta property="og:image" content="https://raw.githubusercontent.com/jwhijazi/packagehunter/main/docs/images/hero.png" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<link rel="icon" href="img/app-icon.png" sizes="128x128" />
+
+<link rel="stylesheet" href="css/styles.css?v=1" />
+</head>
+<body>
+
+<a class="skip-link" href="#hero">Skip to content</a>
+
+<div class="scroll-progress" aria-hidden="true"><span class="scroll-progress__bar" id="scrollBar"></span></div>
+
+<!-- ============ Support strip ============ -->
+<div class="topbar">
+  <p class="topbar__note">Free, open source, and built in spare time.</p>
+  <a class="topbar__cta" href="https://ko-fi.com/jwhijazi" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v9a6 6 0 0 1-12 0z"/><path d="M6 8H3.5v2A3.5 3.5 0 0 0 7 13.5M18 8h2.5v2A3.5 3.5 0 0 1 17 13.5"/></svg>
+    Buy me a coffee
+  </a>
+</div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="brand" href="#hero" aria-label="PackageHunter home">
+      <span class="brand__mark" aria-hidden="true">
+        <img src="img/app-icon.png" alt="" width="30" height="30" />
+      </span>
+      <span class="brand__text">Package<span>Hunter</span></span>
+    </a>
+
+    <nav class="nav__links" id="navLinks" aria-label="Primary">
+      <a href="#sources">Sources</a>
+      <a href="#coverage">Coverage</a>
+      <a href="#ai">Ask AI</a>
+      <a href="#features">Features</a>
+      <a href="#install">Install</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch color theme" title="Switch color theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M21.4 12h-2.2M4.8 12H2.6M18.6 5.4l-1.6 1.6M7 17l-1.6 1.6M18.6 18.6 17 17M7 7 5.4 5.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.4A8.6 8.6 0 0 1 9.6 3.5a8.6 8.6 0 1 0 10.9 10.9Z"/></svg>
+      </button>
+      <a class="btn btn--ghost nav__github" href="https://github.com/jwhijazi/packagehunter" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.1c-3.12.68-3.78-1.3-3.78-1.3-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.73 1.16 1.73 1.16 1 1.73 2.64 1.23 3.28.94.1-.73.39-1.23.71-1.51-2.49-.28-5.11-1.25-5.11-5.55 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.42.11-2.96 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.66 0c2.15-1.45 3.1-1.15 3.1-1.15.61 1.54.23 2.68.11 2.96.72.79 1.16 1.79 1.16 3.02 0 4.31-2.63 5.26-5.13 5.54.4.35.76 1.03.76 2.08v3.09c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8Z"/></svg>
+        <span>GitHub</span>
+      </a>
+      <a class="btn btn--primary" href="#install">Download</a>
+      <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="hero__grain" aria-hidden="true"></div>
+
+  <div class="wrap hero__inner">
+    <div class="hero__copy">
+      <p class="eyebrow reveal">
+        <span class="dot"></span>
+        v1.0.1 · macOS 26 Tahoe · Apple silicon
+      </p>
+      <h1 class="hero__title reveal" data-delay="1">
+        Every package on your Mac,<br />
+        <span class="grad">in one place.</span>
+      </h1>
+      <p class="hero__lead reveal" data-delay="2">
+        Your Mac is full of software that Finder&rsquo;s Applications folder never shows.
+        PackageHunter discovers <strong>all of it</strong> — global npm and Bun packages, Homebrew
+        formulae and casks, Rust binaries, <code>uv</code> tools, Swift checkouts, shell commands —
+        then updates or removes it safely, showing the exact command and files first.
+      </p>
+
+      <div class="hero__cta reveal" data-delay="3">
+        <a class="btn btn--primary btn--lg" href="#install">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 19.5h15"/></svg>
+          Download for Mac
+        </a>
+        <a class="btn btn--ghost btn--lg" href="#install">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7.5 5 12l3.5 4.5M15.5 7.5 19 12l-3.5 4.5"/></svg>
+          One-line install
+        </a>
+      </div>
+
+      <div class="hero__meta reveal" data-delay="4">
+        <span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/></svg> MIT licensed</span>
+        <span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5 11 15l4.5-5"/></svg> No accounts</span>
+        <span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15c2.5-2 5-2 7.5 0s5 2 7.5 0M4 10c2.5-2 5-2 7.5 0s5 2 7.5 0"/></svg> Zero telemetry</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- App window mock -->
+  <div class="wrap hero__stage">
+    <div class="stage-shadow" aria-hidden="true"></div>
+    <div class="window reveal" data-delay="2" id="heroWindow">
+      <div class="window__chrome">
+        <span class="tl tl--r"></span><span class="tl tl--y"></span><span class="tl tl--g"></span>
+        <div class="window__title">PackageHunter</div>
+        <div class="window__chrome-spacer"></div>
+      </div>
+
+      <div class="window__body">
+        <aside class="sidebar">
+          <div class="sidebar__group">
+            <p class="sidebar__label">Library</p>
+            <a class="side-item is-active" href="#sources">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6.5" width="17" height="11" rx="2.5"/><path d="M3.5 10.5h17M7.5 13h3"/></svg>
+              <span>All Apps</span><span class="side-count">16</span>
+            </a>
+            <a class="side-item" href="#sources">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.5 2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.9l6-.8z"/></svg>
+              <span>Favorites</span><span class="side-count">1</span>
+            </a>
+            <a class="side-item" href="#coverage">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M15.5 10a3.5 3.5 0 0 0-7 0"/></svg>
+              <span>Updates Available</span><span class="side-count">4</span>
+            </a>
+          </div>
+
+          <div class="sidebar__group">
+            <p class="sidebar__label">Sources</p>
+            <a class="side-item" href="#sources"><svg class="ic" viewBox="0 0 24 24" width="15" height="15"><path d="M12 2.5 3.5 7v10L12 21.5 20.5 17V7zM3.5 7 12 11.5 20.5 7M12 11.5v10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>Apps</span><span class="side-count">1</span></a>
+            <a class="side-item" href="#sources"><svg class="ic" viewBox="0 0 576 512" width="15" height="15" fill="currentColor"><path fill="currentColor" d="M152-16c-13.3 0-24 10.7-24 24 0 38.9 23.4 59.4 39.1 73.1l1.1 1c16.3 14.3 23.8 21.8 23.8 37.9 0 13.3 10.7 24 24 24s24-10.7 24-24c0-38.9-23.4-59.4-39.1-73.1l-1.1-1C183.5 31.7 176 24.1 176 8 176-5.3 165.3-16 152-16zM96 192c-17.7 0-32 14.3-32 32l0 192c0 53 43 96 96 96l192 0c41.8 0 77.4-26.7 90.5-64l5.5 0c70.7 0 128-57.3 128-128S518.7 192 448 192L96 192zM448 384l0-128c35.3 0 64 28.7 64 64s-28.7 64-64 64zM288 8c0-13.3-10.7-24-24-24S240-5.3 240 8c0 38.9 23.4 59.4 39.1 73.1l1.1 1c16.3 14.3 23.8 21.8 23.8 37.9 0 13.3 10.7 24 24 24s24-10.7 24-24c0-38.9-23.4-59.4-39.1-73.1l-1.1-1C295.5 31.7 288 24.1 288 8z"/></svg><span>Homebrew</span><span class="side-count">2</span></a>
+            <a class="side-item" href="#sources"><svg class="ic" viewBox="0 0 576 512" width="15" height="15" fill="currentColor"><path fill="currentColor" d="M288 288l-32 0 0-64 32 0 0 64zM576 160l0 192-288 0 0 32-128 0 0-32-160 0 0-192 576 0zM160 192l-128 0 0 128 64 0 0-96 32 0 0 96 32 0 0-128zm160 0l-128 0 0 160 64 0 0-32 64 0 0-128zm224 0l-192 0 0 128 64 0 0-96 32 0 0 96 32 0 0-96 32 0 0 96 32 0 0-128z"/></svg><span>npm</span><span class="side-count">4</span></a>
+            <a class="side-item" href="#sources"><svg class="ic" viewBox="0 0 448 512" width="15" height="15" fill="currentColor"><path fill="currentColor" d="M338.8-9.9c11.9 8.6 16.3 24.2 10.9 37.8L271.3 224 416 224c13.5 0 25.5 8.4 30.1 21.1s.7 26.9-9.6 35.5l-288 240c-11.3 9.4-27.4 9.9-39.3 1.3s-16.3-24.2-10.9-37.8L176.7 288 32 288c-13.5 0-25.5-8.4-30.1-21.1s-.7-26.9 9.6-35.5l288-240c11.3-9.4 27.4-9.9 39.3-1.3z"/></svg><span>Bun</span><span class="side-count">1</span></a>
+            <a class="side-item" href="#sources"><svg class="ic" viewBox="0 0 512 512" width="15" height="15" fill="currentColor"><path fill="currentColor" d="M508.5 249.8l-21.8-13.5c-.2-2-.3-3.9-.5-5.9l18.7-17.5c.9-.9 1.6-1.9 2-3.1s.5-2.5 .2-3.7-.8-2.4-1.6-3.3-1.8-1.7-3-2.1l-24-9c-.5-1.9-1.1-3.8-1.7-5.6l15-20.8c.7-1 1.2-2.2 1.3-3.4s0-2.5-.5-3.7-1.2-2.2-2.2-2.9-2.1-1.3-3.4-1.5l-25.4-4.2c-.9-1.7-1.8-3.4-2.7-5.2l10.7-23.4c.5-1.1 .7-2.4 .6-3.6s-.5-2.4-1.2-3.5-1.6-1.9-2.8-2.5-2.4-.8-3.6-.8l-25.8 .9c-1.2-1.5-2.4-2.9-3.6-4.4L439 81.8c.3-1.2 .3-2.5-.1-3.7s-1-2.3-1.9-3.2-2-1.5-3.2-1.9-2.5-.4-3.7-.1L405 78.9c-1.4-1.2-2.9-2.4-4.4-3.6l.9-25.8c.1-1.3-.2-2.5-.8-3.6s-1.4-2.1-2.5-2.8-2.2-1.1-3.5-1.2-2.5 .1-3.7 .6L367.7 53.2c-1.7-.9-3.4-1.8-5.1-2.7l-4.2-25.4c-.2-1.2-.7-2.4-1.5-3.4s-1.8-1.7-2.9-2.2-2.4-.7-3.7-.5-2.4 .6-3.4 1.3L326 35.3c-1.9-.6-3.8-1.1-5.6-1.7l-9-24c-.4-1.2-1.2-2.2-2.1-3s-2.1-1.4-3.3-1.6-2.5-.2-3.7 .2-2.3 1.1-3.1 2L281.6 25.9c-2-.2-3.9-.4-5.9-.5L262.3 3.5c-.7-1.1-1.6-1.9-2.7-2.6s-2.3-.9-3.6-.9-2.5 .3-3.6 .9-2 1.5-2.7 2.6L236.2 25.3c-2 .2-3.9 .3-5.9 .6L212.9 7.1c-.9-.9-1.9-1.6-3.1-2s-2.5-.5-3.7-.2-2.4 .8-3.3 1.6-1.7 1.8-2.1 3l-9 24c-1.9 .6-3.8 1.1-5.7 1.7l-20.8-15c-1-.7-2.2-1.2-3.4-1.3s-2.5 0-3.7 .5-2.2 1.2-2.9 2.2-1.3 2.1-1.5 3.4l-4.2 25.4c-1.7 .9-3.4 1.8-5.2 2.7L120.9 42.6c-1.1-.5-2.4-.7-3.7-.6s-2.5 .5-3.5 1.2-1.9 1.7-2.5 2.8-.8 2.4-.8 3.6l.9 25.8c-1.5 1.2-3 2.4-4.4 3.6L81.8 73c-1.2-.3-2.5-.3-3.7 .1s-2.3 1-3.2 1.9-1.5 2-1.9 3.2-.4 2.5-.1 3.7L78.9 107c-1.2 1.4-2.4 2.9-3.6 4.4l-25.8-.9c-1.3 0-2.5 .2-3.6 .8s-2.1 1.4-2.8 2.4-1.1 2.2-1.2 3.5 .1 2.5 .6 3.6l10.7 23.4c-.9 1.7-1.8 3.4-2.7 5.2l-25.4 4.1c-1.2 .2-2.4 .7-3.4 1.5s-1.7 1.8-2.2 2.9-.7 2.4-.5 3.7 .6 2.4 1.3 3.4l15 20.8c-.6 1.9-1.1 3.8-1.7 5.7l-24 9c-1.2 .4-2.2 1.2-3 2.1s-1.4 2.1-1.6 3.3-.2 2.5 .2 3.7 1.1 2.3 2 3.1l18.7 17.5c-.2 2-.4 3.9-.6 5.9L3.5 249.8c-1.1 .7-1.9 1.6-2.6 2.7s-.9 2.3-.9 3.6 .3 2.5 .9 3.6 1.5 2 2.6 2.7l21.8 13.5c.2 2 .3 3.9 .6 5.9L7.1 299.1c-.9 .9-1.6 1.9-2 3.1s-.5 2.5-.2 3.7 .8 2.4 1.6 3.3 1.8 1.7 3 2.1l24 9c.6 1.9 1.1 3.8 1.7 5.6l-15 20.8c-.7 1-1.2 2.2-1.3 3.4s0 2.5 .5 3.7 1.2 2.2 2.2 2.9 2.1 1.3 3.4 1.5l25.4 4.2c.9 1.7 1.8 3.4 2.7 5.1L42.6 391.1c-.5 1.1-.7 2.4-.6 3.6s.5 2.5 1.2 3.5c.7 1.1 1.6 1.9 2.7 2.5s2.4 .8 3.6 .8l25.8-.9c1.2 1.5 2.4 2.9 3.6 4.4L73 430.2c-.3 1.2-.3 2.5 .1 3.7s1 2.3 1.9 3.2 2 1.5 3.2 1.9 2.5 .4 3.7 .1l25.2-5.9c1.5 1.2 2.9 2.4 4.4 3.6l-.9 25.8c0 1.3 .2 2.5 .8 3.6s1.4 2.1 2.5 2.8 2.2 1.1 3.5 1.2 2.5-.1 3.6-.6l23.4-10.7c1.7 .9 3.4 1.8 5.1 2.7l4.2 25.4c.2 1.2 .7 2.4 1.5 3.4s1.8 1.8 2.9 2.2 2.4 .7 3.7 .5 2.4-.6 3.4-1.3l20.8-15c1.9 .6 3.8 1.1 5.6 1.7l9 24c.4 1.2 1.2 2.2 2.1 3s2.1 1.4 3.3 1.6 2.5 .2 3.7-.2 2.3-1.1 3.1-2l17.5-18.7c2 .2 3.9 .4 5.9 .6l13.5 21.8c.7 1.1 1.6 1.9 2.7 2.6s2.3 .9 3.6 .9 2.5-.3 3.6-.9 2-1.5 2.7-2.6l13.5-21.8c2-.2 3.9-.3 5.9-.6l17.5 18.7c.9 .9 1.9 1.6 3.1 2s2.5 .5 3.7 .2 2.4-.8 3.3-1.6 1.7-1.8 2.1-3l9-24c1.9-.6 3.8-1.1 5.6-1.7l20.8 15c1 .7 2.2 1.2 3.4 1.3s2.5 0 3.7-.5 2.2-1.2 2.9-2.2 1.3-2.1 1.5-3.4l4.2-25.4c1.7-.9 3.4-1.8 5.1-2.7l23.4 10.7c1.1 .5 2.4 .7 3.6 .6s2.4-.5 3.5-1.2 1.9-1.6 2.5-2.8 .8-2.4 .8-3.6l-.9-25.8c1.5-1.2 2.9-2.4 4.4-3.6l25.2 5.9c1.2 .3 2.5 .3 3.7-.1s2.3-1 3.2-1.9 1.5-2 1.9-3.2 .4-2.5 .1-3.7L433.1 405c1.2-1.4 2.4-2.9 3.6-4.4l25.8 .9c1.3 .1 2.5-.2 3.6-.8s2.1-1.4 2.8-2.5c.7-1 1.1-2.2 1.2-3.5s-.1-2.5-.6-3.6l-10.7-23.4c.9-1.7 1.8-3.4 2.7-5.1l25.4-4.2c1.2-.2 2.4-.7 3.4-1.5s1.8-1.8 2.2-2.9 .7-2.4 .5-3.7-.6-2.4-1.3-3.4l-15-20.8c.6-1.9 1.1-3.8 1.7-5.6l24-9c1.2-.4 2.2-1.2 3-2.1s1.4-2.1 1.6-3.3 .2-2.5-.2-3.7-1.1-2.3-2-3.1l-18.7-17.5c.2-1.9 .4-3.9 .6-5.9l21.8-13.5c1.1-.7 1.9-1.6 2.6-2.7s.9-2.3 .9-3.6-.3-2.5-.9-3.6-1.5-2-2.6-2.7l0 0zm-151 129.1c-3.6-.8-7.4-.1-10.5 1.9s-5.3 5.2-6 8.8l-7.6 35.7c-24.6 11.1-51.3 16.8-78.3 16.7s-53.6-6.1-78.1-17.4l-7.6-35.7c-.4-1.8-1.1-3.5-2.1-5s-2.4-2.8-3.9-3.8-3.2-1.7-5-2-3.6-.3-5.4 .1l-31.5 6.8c-5.8-6-11.3-12.5-16.3-19.2l153.2 0c1.7 0 2.9-.3 2.9-1.9l0-54.2c0-1.6-1.2-1.9-2.9-1.9l-44.8 0 0-34.4 48.5 0c4.4 0 23.7 1.3 29.8 25.9 1.9 7.5 6.2 32.1 9.1 40 2.9 8.8 14.6 26.5 27.1 26.5l79 0c-5.3 7.1-11.1 13.8-17.3 20.1l-32.1-6.9zm25.8 34.5c0 3-.9 6-2.6 8.5s-4 4.5-6.8 5.6-5.8 1.5-8.8 .9-5.7-2-7.8-4.2-3.6-4.8-4.2-7.8-.3-6 .8-8.8 3.1-5.2 5.6-6.9 5.4-2.6 8.5-2.6l.4 0c4 .1 7.7 1.8 10.5 4.6s4.3 6.7 4.3 10.6l.1 0zm-225.6-.7c0 3-.9 6-2.6 8.5s-4.1 4.5-6.8 5.6-5.8 1.5-8.8 .9-5.7-2-7.8-4.2-3.6-4.8-4.2-7.8-.3-6 .9-8.8 3.1-5.2 5.6-6.8 5.4-2.6 8.5-2.6l.5 0c4 .1 7.7 1.8 10.5 4.6s4.3 6.7 4.3 10.6l.1 0zM69.6 234.2l32.8-14.6c1.7-.7 3.2-1.8 4.4-3.1s2.2-2.9 2.9-4.6 1-3.5 .9-5.3-.5-3.6-1.2-5.3l-6.8-15.2 26.6 0 0 119.7-53.6 0c-6.6-23.2-8.7-47.6-6.1-71.6zM58.3 198.1c0-2 .4-4 1.2-5.8s1.9-3.5 3.3-4.9 3.1-2.5 4.9-3.3 3.8-1.2 5.8-1.2l.5 0c3 .1 5.9 1 8.3 2.8s4.3 4.1 5.4 6.9 1.3 5.8 .7 8.8-2.1 5.6-4.3 7.7-4.9 3.5-7.8 4.1-6 .2-8.7-.9-5.1-3.1-6.8-5.6-2.5-5.4-2.5-8.4l0 0zm155.2 24.5l0-35.3 63.3 0c3.3 0 23.1 3.8 23.1 18.6 0 12.3-15.2 16.7-27.7 16.7l-58.7 0zM399 306.7c-9.8 1.1-20.6-4.1-22-10.1-5.8-32.5-15.4-39.4-30.6-51.4 18.9-12 38.5-29.6 38.5-53.3 0-25.5-17.5-41.6-29.4-49.5-16.8-11-35.3-13.2-40.3-13.2l-198.9 0c27.5-30.7 64.4-51.5 104.9-59.2l23.5 24.6c1.3 1.3 2.8 2.4 4.4 3.1s3.5 1.1 5.3 1.2 3.6-.3 5.3-.9 3.2-1.7 4.6-2.9l26.3-25c26.8 5 52.1 15.8 74.3 31.6s40.6 36.2 54.1 59.9l-18 40.6c-1.5 3.4-1.5 7.2-.2 10.6s3.9 6.2 7.3 7.7l34.6 15.3c1.1 10.8 1.2 21.7 .4 32.5l-19.3 0c-1.9 0-2.7 1.3-2.7 3.1l0 8.8c0 20.8-11.7 25.3-22 26.5zM240 60.2c0-4 1.6-7.9 4.5-10.7s6.7-4.5 10.7-4.5l.4 0c3 .1 5.9 1 8.4 2.8s4.3 4.1 5.4 6.9 1.3 5.8 .7 8.8-2.1 5.6-4.3 7.7-4.9 3.5-7.8 4-6 .2-8.7-.9-5.1-3.1-6.8-5.6-2.5-5.4-2.5-8.4zM436.8 214c-2 0-4-.4-5.8-1.2s-3.5-1.9-4.9-3.3-2.5-3.1-3.3-4.9-1.2-3.8-1.2-5.8 .4-4 1.2-5.8 1.9-3.5 3.3-4.9 3.1-2.5 4.9-3.3 3.8-1.2 5.8-1.2l.4 0c4 .1 7.9 1.7 10.7 4.6s4.4 6.8 4.3 10.8-1.7 7.9-4.6 10.7-6.8 4.4-10.8 4.3z"/></svg><span>Rust</span><span class="side-count">2</span></a>
+            <a class="side-item" href="#sources"><svg class="ic" viewBox="0 0 448 512" width="15" height="15" fill="currentColor"><path fill="currentColor" d="M439.8 200.5c-7.7-30.9-22.3-54.2-53.4-54.2l-40.1 0 0 47.4c0 36.8-31.2 67.8-66.8 67.8l-106.8 0c-29.2 0-53.4 25-53.4 54.3l0 101.8c0 29 25.2 46 53.4 54.3 33.8 9.9 66.3 11.7 106.8 0 26.9-7.8 53.4-23.5 53.4-54.3l0-40.7-106.7 0 0-13.6 160.2 0c31.1 0 42.6-21.7 53.4-54.2 11.2-33.5 10.7-65.7 0-108.6zM286.2 444.7a20.4 20.4 0 1 1 0-40.7 20.4 20.4 0 1 1 0 40.7zM167.8 248.1l106.8 0c29.7 0 53.4-24.5 53.4-54.3l0-101.9c0-29-24.4-50.7-53.4-55.6-35.8-5.9-74.7-5.6-106.8 .1-45.2 8-53.4 24.7-53.4 55.6l0 40.7 106.9 0 0 13.6-147 0c-31.1 0-58.3 18.7-66.8 54.2-9.8 40.7-10.2 66.1 0 108.6 7.6 31.6 25.7 54.2 56.8 54.2l36.7 0 0-48.8c0-35.3 30.5-66.4 66.8-66.4zM161.2 64.7a20.4 20.4 0 1 1 0 40.8 20.4 20.4 0 1 1 0-40.8z"/></svg><span>Python</span><span class="side-count">2</span></a>
+            <a class="side-item" href="#sources"><svg class="ic" viewBox="0 0 448 512" width="15" height="15" fill="currentColor"><path fill="currentColor" d="M448 156.1c0-4.5-.1-9-.2-13.5-.1-9.9-1-19.7-2.6-29.4-1.7-9.7-4.8-19.2-9.2-28-9-17.7-23.4-32.1-41.2-41.1-8.8-4.5-18.3-7.6-28-9.2-9.7-1.6-19.6-2.5-29.4-2.6-4.5-.1-9-.2-13.5-.2L124.1 32c-4.5 0-9 .1-13.5 .2-2.4 .1-4.9 .2-7.4 .3-7.4 .3-14.8 1.1-22.1 2.3-7.3 1.3-14.4 3.3-21.2 6.1-2.3 1-4.6 2-6.8 3.1-6.6 3.4-12.8 7.5-18.4 12.3-1.9 1.6-3.7 3.3-5.4 5-7 7-12.9 15-17.4 23.8-4.4 8.8-7.6 18.3-9.2 28-1.6 9.7-2.4 19.6-2.5 29.4-.1 4.5-.2 9-.2 13.5L0 355.9c0 4.5 .1 9 .2 13.5 .1 9.9 1 19.7 2.6 29.4 1.7 9.7 4.8 19.2 9.2 28 9 17.7 23.4 32.1 41.1 41.1 8.8 4.4 18.3 7.5 28 9.2 9.7 1.6 19.6 2.5 29.4 2.6 4.5 .1 9 .2 13.5 .2l199.8 0c4.5 0 9-.1 13.5-.2 9.9-.1 19.7-1 29.4-2.6 9.7-1.7 19.2-4.8 28-9.2 17.7-9 32.1-23.4 41.1-41.2 4.4-8.8 7.6-18.3 9.2-28 1.6-9.7 2.5-19.6 2.6-29.4 .1-4.5 .2-9 .2-13.5l0-183.8c0-5.4 0-10.7 0-16zm-69.9 241c-20-38.9-57.2-29.3-76.3-19.5-1.7 1-3.5 2-5.2 3l-.4 .2c-39.5 21-92.5 22.5-145.8-.4-43.4-18.8-80.1-50.3-105.3-90.4 12.3 9.1 25.4 16.9 39.2 23.4 56.4 26.4 113 24.5 153 0-57-43.8-104.6-101-141.1-147.2-7-8.1-13.2-16.8-18.8-25.9 43.7 40 112.7 90.2 137.5 104.1-52.6-55.5-98.9-123.9-96.7-121.7 82.8 83.4 159.2 130.6 159.2 130.6 2.9 1.6 5 2.8 6.7 4 1.6-4.1 3-8.2 4.2-12.5 13.2-48.3-1.7-103.6-35.3-149.2 76.8 46.1 122.2 133.7 103.6 207.8-.4 1.7-1 3.4-1.4 5.1 38.5 47.4 28 98.2 23.1 88.6l0 0z"/></svg><span>Swift</span><span class="side-count">2</span></a>
+            <a class="side-item" href="#sources"><svg class="ic" viewBox="0 0 24 24" width="15" height="15"><path d="M5.5 7.5 10 12l-4.5 4.5M12.5 17h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Shell</span><span class="side-count">4</span></a>
+          </div>
+
+          <div class="sidebar__group">
+            <p class="sidebar__label">Maintenance</p>
+            <a class="side-item" href="#pages">
+              <svg class="ic" viewBox="0 0 24 24" width="15" height="15"><path d="M12 3.2 19 6v6.2c0 4.1-2.9 7.4-7 8.6-4.1-1.2-7-4.5-7-8.6V6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              <span>Health</span><span class="side-count">46</span>
+            </a>
+            <a class="side-item" href="#pages">
+              <svg class="ic" viewBox="0 0 24 24" width="15" height="15"><rect x="3.5" y="5" width="17" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="3.5" y="13" width="17" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7 8h.01M7 16h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+              <span>Storage</span><span class="side-count">18</span>
+            </a>
+          </div>
+
+          <div class="sidebar__foot">
+            <span class="side-item side-item--plain">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v2.2M12 18.8V21M21 12h-2.2M5.2 12H3M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6M18.4 18.4l-1.6-1.6M7.2 7.2 5.6 5.6"/></svg>
+              <span>Settings</span>
+            </span>
+          </div>
+        </aside>
+
+        <div class="listpane">
+          <div class="listpane__head">
+            <span class="listpane__title" id="listTitle">All Apps · 16</span>
+            <div class="listpane__tools">
+              <span class="tool chip"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><path d="M12 9v6M9.5 11.5h5"/></svg> Filter</span>
+              <span class="tool chip"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v10M4 11l3 3 3-3M17 20V10M14 13l3-3 3 3"/></svg> Sort: Name</span>
+            </div>
+          </div>
+          <ul class="rows" id="heroRows"></ul>
+        </div>
+
+        <div class="detail" id="heroDetail">
+          <div class="detail__inner" id="heroDetailInner"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="marquee reveal" aria-hidden="true">
+      <div class="marquee__track" id="marqueeTrack"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SOURCES ============ -->
+<section class="section" id="sources">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="eyebrow eyebrow--center reveal"><span class="dot"></span> Discovery</p>
+      <h2 class="section__title reveal" data-delay="1">Every other tool sees one silo.<br />PackageHunter sees the whole shelf.</h2>
+      <p class="section__lead reveal" data-delay="2">
+        <code>brew</code> sees Homebrew. <code>npm ls -g</code> sees npm. Nothing assembles the whole picture —
+        and nothing lets you maintain all of it from one window.
+      </p>
+    </header>
+
+    <div class="src-grid" id="srcGrid"></div>
+
+    <div class="stats reveal">
+      <div class="stat"><span class="stat__num" data-count="8" data-suffix="">0</span><span class="stat__label">Source types scanned</span></div>
+      <div class="stat"><span class="stat__num" data-count="10" data-suffix="+">0</span><span class="stat__label">Managers behind one list</span></div>
+      <div class="stat"><span class="stat__num" data-count="1" data-suffix="">0</span><span class="stat__label">Window to maintain it all</span></div>
+      <div class="stat"><span class="stat__num" data-count="0" data-suffix="">0</span><span class="stat__label">Bytes of telemetry</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COVERAGE TABLE ============ -->
+<section class="section section--alt" id="coverage">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="eyebrow eyebrow--center reveal"><span class="dot"></span> Coverage</p>
+      <h2 class="section__title reveal" data-delay="1">No other app manages all of these in one place.</h2>
+      <p class="section__lead reveal" data-delay="2">
+        Every source below is discovered, explained, and — where the ecosystem allows it — updated and removed
+        from the same window.
+      </p>
+    </header>
+
+    <div class="table-wrap reveal" data-delay="2">
+      <table class="coverage">
+        <caption class="sr-only">Source coverage for discovery, update and removal</caption>
+        <thead>
+          <tr><th scope="col">Source</th><th scope="col">Discovered</th><th scope="col">Update</th><th scope="col">Remove</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">npm <span class="muted">(global)</span></th>
+            <td data-label="Discovered"><span class="yes" aria-label="Yes">✓</span></td>
+            <td data-label="Update"><span class="yes">✓</span> <span class="muted">cross-major</span></td>
+            <td data-label="Remove"><span class="yes">✓</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Bun <span class="muted">(global)</span></th>
+            <td data-label="Discovered"><span class="yes">✓</span></td>
+            <td data-label="Update"><span class="yes">✓</span></td>
+            <td data-label="Remove"><span class="yes">✓</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Homebrew <span class="muted">formulae &amp; casks</span></th>
+            <td data-label="Discovered"><span class="yes">✓</span></td>
+            <td data-label="Update"><span class="yes">✓</span> <span class="muted">+ pin/unpin</span></td>
+            <td data-label="Remove"><span class="yes">✓</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Rust <span class="muted">(cargo binaries)</span></th>
+            <td data-label="Discovered"><span class="yes">✓</span></td>
+            <td data-label="Update"><span class="yes">✓</span></td>
+            <td data-label="Remove"><span class="yes">✓</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Python <span class="muted">(uv tools)</span></th>
+            <td data-label="Discovered"><span class="yes">✓</span></td>
+            <td data-label="Update"><span class="yes">✓</span></td>
+            <td data-label="Remove"><span class="yes">✓</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Swift packages</th>
+            <td data-label="Discovered"><span class="yes">✓</span></td>
+            <td data-label="Update"><span class="yes">✓</span> <span class="muted">git pull</span></td>
+            <td data-label="Remove"><span class="yes">✓</span> <span class="muted">folder</span></td>
+          </tr>
+          <tr class="is-dim">
+            <th scope="row">Python interpreters <span class="muted">(uv / pyenv / mise / asdf)</span></th>
+            <td data-label="Discovered"><span class="yes">✓</span></td>
+            <td data-label="Update"><span class="dash" aria-label="Not applicable">—</span></td>
+            <td data-label="Remove"><span class="dash">—</span></td>
+          </tr>
+          <tr class="is-dim">
+            <th scope="row">Swift binaries, shell commands, GUI apps</th>
+            <td data-label="Discovered"><span class="yes">✓</span></td>
+            <td data-label="Update"><span class="dash">—</span></td>
+            <td data-label="Remove"><span class="muted">casks via Homebrew</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="versus reveal" data-delay="3">
+      <div class="versus__col">
+        <h3>Homebrew</h3>
+        <ul>
+          <li class="no">Sees only Homebrew</li>
+          <li class="no">No npm, Bun, cargo or uv tools</li>
+          <li class="no">No dependency graph across sources</li>
+          <li class="no">No AI safety verdict</li>
+        </ul>
+      </div>
+      <div class="versus__col versus__col--mid">
+        <h3>npm <code>ls -g</code></h3>
+        <ul>
+          <li class="no">Sees only npm</li>
+          <li class="no">No Homebrew, cargo or Swift</li>
+          <li class="no">No cross-source updates</li>
+          <li class="no">No AI safety verdict</li>
+        </ul>
+      </div>
+      <div class="versus__col versus__col--win">
+        <span class="versus__badge">PackageHunter</span>
+        <ul>
+          <li class="is-win"><span class="yes">✓</span> Sees every source at once</li>
+          <li class="is-win"><span class="yes">✓</span> Updates across all of them</li>
+          <li class="is-win"><span class="yes">✓</span> Real dependency graph</li>
+          <li class="is-win"><span class="yes">✓</span> AI verdicts, app decides</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ASK AI ============ -->
+<section class="section section--ai" id="ai">
+  <div class="ai-bg" aria-hidden="true"></div>
+  <div class="wrap ai__grid">
+    <div class="ai__copy">
+      <p class="eyebrow reveal"><span class="dot"></span> Ask AI</p>
+      <h2 class="section__title reveal" data-delay="1">The assistant that explains,<br />while the app decides.</h2>
+      <p class="section__lead reveal" data-delay="2">
+        Press <kbd>⌥</kbd><kbd>⌘</kbd><kbd>I</kbd> and ask about the selected package. Answers come from facts
+        PackageHunter already knows — never from guesswork.
+      </p>
+
+      <ul class="ai__list">
+        <li class="reveal" data-delay="3">
+          <span class="ai__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m16 16 4.5 4.5"/></svg></span>
+          <div><strong>Grounded answers.</strong> Name, source, version, latest, size, license, runtime, dependents, dependencies, duplicates — with your home folder redacted to <code>~</code>. A “What’s shared” button shows the exact JSON before it goes anywhere.</div>
+        </li>
+        <li class="reveal" data-delay="4">
+          <span class="ai__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 14.7 9l6 .8-4.4 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.3 9.8l6-.8z"/></svg></span>
+          <div><strong>Verdict cards.</strong> Keep · Safe to remove · Update recommended · Update with caution · Skip update · Unsure — each with what it does, what would break, confidence and source links.</div>
+        </li>
+        <li class="reveal" data-delay="5">
+          <span class="ai__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <div><strong>Deterministic safety.</strong> Core packages can never be marked safe to remove, anything with dependents is never removable, and incomplete data means <em>unsure</em>. If the model disagrees with the app&rsquo;s data, the app wins.</div>
+        </li>
+        <li class="reveal" data-delay="6">
+          <span class="ai__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg></span>
+          <div><strong>It can only suggest.</strong> The AI never executes anything. Its buttons press the app&rsquo;s normal buttons — including the confirmation dialog naming the exact command and files.</div>
+        </li>
+        <li class="reveal" data-delay="7">
+          <span class="ai__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-3.4 7-9V5.6L12 3 5 5.6V12c0 5.6 7 9 7 9Z"/></svg></span>
+          <div><strong>Your provider, your key, off by default.</strong> Apple Intelligence on-device, OpenAI, Anthropic, OpenRouter, Grok, Mistral, Gemini, Ollama, LM Studio, or any custom endpoint. Keys live in your Keychain.</div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="ai__demo reveal" data-delay="2">
+      <div class="chat" id="chat">
+        <div class="chat__head">
+          <span class="chat__spark" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 14.7 9l6 .8-4.4 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.3 9.8l6-.8z"/></svg></span>
+          <div>
+            <strong>eslint</strong>
+            <span>npm · 9.0.0</span>
+          </div>
+          <span class="chat__badge">Ask AI</span>
+        </div>
+
+        <div class="chat__log" id="chatLog" aria-live="polite"></div>
+
+        <div class="chat__suggest">
+          <button type="button" class="suggest" data-q="Is it safe to remove?">Is it safe to remove?</button>
+          <button type="button" class="suggest" data-q="Should I update?">Should I update?</button>
+          <button type="button" class="suggest" data-q="What changed in the latest version?">What changed in the latest version?</button>
+        </div>
+
+        <form class="chat__input" id="chatForm">
+          <input id="chatInput" type="text" placeholder="Ask about eslint…" autocomplete="off" aria-label="Ask about eslint" />
+          <button type="submit" aria-label="Send">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 20 4l-6 8 6 8z"/></svg>
+          </button>
+        </form>
+      </div>
+      <p class="ai__note">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2.5"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></svg>
+        Local providers send nothing off your Mac.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SAFETY ============ -->
+<section class="section" id="safety">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="eyebrow eyebrow--center reveal"><span class="dot"></span> Safe by design</p>
+      <h2 class="section__title reveal" data-delay="1">Destructive actions are never one click away.</h2>
+      <p class="section__lead reveal" data-delay="2">
+        PackageHunter shows the exact command, the exact files, and everything that would break —
+        before anything is deleted.
+      </p>
+    </header>
+
+    <div class="safety__grid">
+      <article class="card reveal">
+        <span class="card__ico card__ico--shield" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/></svg>
+        </span>
+        <h3>Core protection</h3>
+        <p>Foundation tools — <code>brew</code>, <code>node</code>, <code>npm</code>, <code>uv</code>, rustup proxies — are marked <strong>Core</strong>: updatable through their manager, <strong>never removable</strong> from PackageHunter.</p>
+      </article>
+
+      <article class="card reveal" data-delay="1">
+        <span class="card__ico card__ico--confirm" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M8 10h8M8 14h5"/></svg>
+        </span>
+        <h3>No surprising deletes</h3>
+        <p>Every removal confirms first, listing the files and the packages that would break. <em>Used By</em> comes from PackageHunter&rsquo;s own dependency data, not a guess.</p>
+      </article>
+
+      <article class="card reveal" data-delay="2">
+        <span class="card__ico card__ico--registry" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5A8 8 0 1 1 17.6 6"/><path d="M17.6 2.6V6h-3.4"/></svg>
+        </span>
+        <h3>Real updates</h3>
+        <p>Update checks hit the real registries — npm, crates.io, PyPI, Homebrew. Cross-major versions work reliably: <code>npm install -g pkg@latest</code>, not <code>npm update -g</code>.</p>
+      </article>
+
+      <article class="card reveal" data-delay="3">
+        <span class="card__ico card__ico--shield" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="m9 12 2 2 4-4"/></svg>
+        </span>
+        <h3>Nothing executes feeds</h3>
+        <p>Package descriptions and release notes are treated as untrusted text — delimited, never obeyed as instructions.</p>
+      </article>
+    </div>
+
+    <div class="confirm reveal" data-delay="2">
+      <div class="confirm__art" aria-hidden="true">
+        <div class="confirm__titlebar">
+          <span class="tl tl--r"></span><span class="tl tl--y"></span><span class="tl tl--g"></span>
+        </div>
+        <div class="confirm__body">
+          <h4>Remove <strong>mycli</strong>?</h4>
+          <div class="confirm__cmd"><span class="prompt">$</span> npm uninstall -g mycli</div>
+          <p class="confirm__label">Files</p>
+          <ul class="confirm__files">
+            <li>/opt/homebrew/lib/node_modules/mycli</li>
+            <li>/opt/homebrew/bin/mycli</li>
+          </ul>
+          <p class="confirm__label">Used By</p>
+          <p class="confirm__none">Nothing else depends on this package.</p>
+          <div class="confirm__buttons">
+            <span class="btn btn--quiet">Cancel</span>
+            <span class="btn btn--danger">Remove Package</span>
+          </div>
+        </div>
+      </div>
+      <div class="confirm__copy">
+        <h3>Every removal shows the command first</h3>
+        <p>
+          Not a paraphrase — the literal command that will run, the paths that will be deleted, and the
+          packages that would stop working. Core tools can&rsquo;t be removed at all, and anything with
+          dependents is blocked before the dialog appears.
+        </p>
+        <ul class="ticks">
+          <li>Exact command and file paths</li>
+          <li>Dependents listed from real dependency data</li>
+          <li>Destructive actions labeled in words, never icon-only</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section class="section section--alt" id="features">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="eyebrow eyebrow--center reveal"><span class="dot"></span> The app</p>
+      <h2 class="section__title reveal" data-delay="1">Find anything, understand everything.</h2>
+      <p class="section__lead reveal" data-delay="2">
+        A native SwiftUI app on macOS 26 with Liquid Glass, light and dark modes, and an accent that
+        follows the one you already chose.
+      </p>
+    </header>
+
+    <div class="feat-grid">
+      <article class="feat reveal">
+        <span class="feat__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m16 16 4.5 4.5"/></svg></span>
+        <h3>Search that thinks in scopes</h3>
+        <p><kbd>⌘F</kbd> with All / Installed / Outdated / Favorites scopes, filters, grouping by source or tap, and a <kbd>⌘K</kbd> command palette.</p>
+      </article>
+      <article class="feat reveal" data-delay="1">
+        <span class="feat__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/></svg></span>
+        <h3>Detail pages that explain</h3>
+        <p>Version and bump type, latest version and when it was checked, homepage and release-notes links, license, tap, install date, installed executables.</p>
+      </article>
+      <article class="feat reveal" data-delay="2">
+        <span class="feat__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="m8.4 12.2 2.5 2.5 4.7-5.2"/></svg></span>
+        <h3>Runtime verdicts</h3>
+        <p>“Requires Node ✓ Node 22.22.3” — the requirement is resolved against the runtime that actually runs the package.</p>
+      </article>
+      <article class="feat reveal" data-delay="3">
+        <span class="feat__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="5.5" r="2.3"/><circle cx="6.5" cy="18.5" r="2.3"/><circle cx="17.5" cy="9.5" r="2.3"/><path d="M6.5 7.8v8.4M8.8 5.5h4.4a4.3 4.3 0 0 1 4.3 4.3"/></svg></span>
+        <h3>Clickable dependency trees</h3>
+        <p>What a package depends on, what depends on it, and which of those are actually installed on your Mac.</p>
+      </article>
+      <article class="feat reveal" data-delay="4">
+        <span class="feat__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.5h12a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 18V6A1.5 1.5 0 0 1 6 4.5Z"/><path d="M8 9h8M8 12.5h8M8 16h5"/></svg></span>
+        <h3>Quick Search from the menu bar</h3>
+        <p><kbd>⌥</kbd><kbd>⌘</kbd><kbd>F</kbd> opens a floating palette — find a package without switching apps.</p>
+      </article>
+      <article class="feat reveal" data-delay="5">
+        <span class="feat__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M6 14h.01M9.5 14h.01M13 14h.01"/></svg></span>
+        <h3>Every action has a shortcut</h3>
+        <p>Update, remove, reveal, copy path, open — every one of them has a menu item and a keyboard shortcut.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HEALTH & STORAGE ============ -->
+<section class="section" id="pages">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="eyebrow eyebrow--center reveal"><span class="dot"></span> Maintenance</p>
+      <h2 class="section__title reveal" data-delay="1">Know what&rsquo;s broken, and where your disk went.</h2>
+      <p class="section__lead reveal" data-delay="2">
+        Two pages that turn a pile of tools into a list of decisions.
+      </p>
+    </header>
+
+    <div class="pages__grid">
+      <article class="panel reveal">
+        <div class="panel__head">
+          <span class="panel__title"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="M12 8.5v4M12 15.6h.01" stroke-linecap="round"/></svg> Health</span>
+          <span class="panel__count">46 findings</span>
+        </div>
+        <ul class="panel__list">
+          <li><span class="dot dot--red"></span><div><strong>Broken symlinks</strong><p>6 links point at executables that no longer exist.</p></div><span class="panel__tag">6</span></li>
+          <li><span class="dot dot--amber"></span><div><strong>Shadowed commands</strong><p>The same tool is linked from two bin folders — fnm and Homebrew both ship <code>node</code>.</p></div><span class="panel__tag">21</span></li>
+          <li><span class="dot dot--blue"></span><div><strong>Installed, but no command</strong><p>19 packages expose no executable on your PATH.</p></div><span class="panel__tag">19</span></li>
+        </ul>
+      </article>
+
+      <article class="panel reveal" data-delay="1">
+        <div class="panel__head">
+          <span class="panel__title"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="6" rx="2"/><rect x="3.5" y="13" width="17" height="6" rx="2"/><path d="M7 8h.01M7 16h.01" stroke-linecap="round" stroke-width="2.4"/></svg> Storage</span>
+          <span class="panel__count">18 packages</span>
+        </div>
+        <ul class="bars">
+          <li><span class="bars__name">Apps</span><span class="bars__track"><span class="bars__fill" style="--w:100%;--c:var(--brand)"></span></span><span class="bars__val">320 MB</span></li>
+          <li><span class="bars__name">npm</span><span class="bars__track"><span class="bars__fill" style="--w:21%;--c:var(--accent)"></span></span><span class="bars__val">65 MB</span></li>
+          <li><span class="bars__name">Rust</span><span class="bars__track"><span class="bars__fill" style="--w:5%;--c:var(--amber)"></span></span><span class="bars__val">16.1 MB</span></li>
+          <li><span class="bars__name">Homebrew</span><span class="bars__track"><span class="bars__fill" style="--w:5%;--c:var(--violet)"></span></span><span class="bars__val">14.2 MB</span></li>
+          <li><span class="bars__name">Bun</span><span class="bars__track"><span class="bars__fill" style="--w:2%;--c:var(--green)"></span></span><span class="bars__val">900 KB</span></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AUTOMATION ============ -->
+<section class="section section--alt" id="automation">
+  <div class="wrap auto__grid">
+    <div class="auto__copy">
+      <p class="eyebrow reveal"><span class="dot"></span> Automation</p>
+      <h2 class="section__title reveal" data-delay="1">Query the same inventory<br />from your scripts.</h2>
+      <p class="section__lead reveal" data-delay="2">
+        A <code>packagehunter</code> CLI and an MCP/agent interface, so scripts and coding agents can
+        ask the same questions the app does.
+      </p>
+      <div class="auto__badges reveal" data-delay="3">
+        <span class="pill">CLI</span><span class="pill">MCP</span><span class="pill">JSON output</span><span class="pill">Local only</span>
+      </div>
+    </div>
+
+    <div class="terminal reveal" data-delay="2">
+      <div class="terminal__bar">
+        <span class="tl tl--r"></span><span class="tl tl--y"></span><span class="tl tl--g"></span>
+        <span class="terminal__title">zsh — packagehunter</span>
+      </div>
+      <pre class="terminal__body"><code><span class="c-prompt">$</span> packagehunter status
+<span class="c-dim">scanned 14 sources · 16 packages · 4 updates</span>
+
+<span class="c-prompt">$</span> packagehunter packages list --source npm
+<span class="c-key">eslint</span>   9.0.0   → 9.16.0   <span class="c-dim">(minor)</span>
+<span class="c-key">typescript</span> 5.9.3
+<span class="c-key">mycli</span>    1.0.0
+
+<span class="c-prompt">$</span> packagehunter packages show eslint
+<span class="c-dim">source:</span> npm   <span class="c-dim">size:</span> 25 MB   <span class="c-dim">license:</span> MIT
+<span class="c-dim">requires:</span> node &gt;=18.18.0   <span class="c-ok">✓ Node 22.22.3</span>
+
+<span class="c-prompt">$</span> packagehunter mcp --serve
+<span class="c-ok">✓</span> <span class="c-dim">MCP server listening on stdio — 6 tools exposed</span></code></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INSTALL ============ -->
+<section class="section" id="install">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="eyebrow eyebrow--center reveal"><span class="dot"></span> Install</p>
+      <h2 class="section__title reveal" data-delay="1">Three ways in.</h2>
+      <p class="section__lead reveal" data-delay="2">
+        Requires <strong>macOS 26 (Tahoe) or later</strong> and Apple silicon. The release DMG is built for
+        Apple silicon; on Intel, build from source.
+      </p>
+    </header>
+
+    <div class="tabs reveal" data-delay="3">
+      <div class="tabs__list" role="tablist" aria-label="Install methods">
+        <button class="tabs__tab is-active" role="tab" id="tab-dmg" aria-controls="pane-dmg" aria-selected="true">Download DMG</button>
+        <button class="tabs__tab" role="tab" id="tab-curl" aria-controls="pane-curl" aria-selected="false" tabindex="-1">One shell command</button>
+        <button class="tabs__tab" role="tab" id="tab-src" aria-controls="pane-src" aria-selected="false" tabindex="-1">Build from source</button>
+      </div>
+
+      <div class="tabs__panes">
+        <div class="tabs__pane is-active" id="pane-dmg" role="tabpanel" aria-labelledby="tab-dmg" tabindex="0">
+          <p class="tabs__text">
+            Grab the latest <code>PackageHunter-1.0.1.dmg</code> from GitHub Releases, open it, and drag
+            PackageHunter into Applications.
+          </p>
+          <div class="codeblock">
+            <code>https://github.com/jwhijazi/packagehunter/releases/latest</code>
+            <button class="copy" type="button" data-copy="https://github.com/jwhijazi/packagehunter/releases/latest" aria-label="Copy release URL">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 6.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15"/></svg>
+              <span>Copy</span>
+            </button>
+          </div>
+          <div class="download-row">
+            <a class="btn btn--primary btn--lg" href="https://github.com/jwhijazi/packagehunter/releases/latest" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 19.5h15"/></svg>
+              Download PackageHunter 1.0.1
+            </a>
+            <span class="muted small">Apple silicon · ~4 MB</span>
+          </div>
+        </div>
+
+        <div class="tabs__pane" id="pane-curl" role="tabpanel" aria-labelledby="tab-curl" tabindex="0" hidden>
+          <p class="tabs__text">
+            Downloads the latest release, installs to <code>~/Applications</code>, clears quarantine,
+            links the <code>packagehunter</code> CLI into <code>~/.local/bin</code>, and launches the app.
+          </p>
+          <div class="codeblock">
+            <code><span class="c-prompt">$</span> curl -fsSL https://raw.githubusercontent.com/jwhijazi/packagehunter/main/install.sh | bash</code>
+            <button class="copy" type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/jwhijazi/packagehunter/main/install.sh | bash" aria-label="Copy install command">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 6.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15"/></svg>
+              <span>Copy</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="tabs__pane" id="pane-src" role="tabpanel" aria-labelledby="tab-src" tabindex="0" hidden>
+          <p class="tabs__text">
+            Needs a Mac with Xcode/Swift capable of the macOS 26 SDK. The build script signs with your
+            Developer ID if you have one, otherwise ad hoc.
+          </p>
+          <div class="codeblock codeblock--multi">
+<pre><code><span class="c-prompt">$</span> git clone https://github.com/jwhijazi/packagehunter.git
+<span class="c-prompt">$</span> cd packagehunter
+<span class="c-prompt">$</span> ./build.sh</code></pre>
+            <button class="copy" type="button" data-copy="git clone https://github.com/jwhijazi/packagehunter.git && cd packagehunter && ./build.sh" aria-label="Copy build commands">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 6.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15"/></svg>
+              <span>Copy</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="callout reveal" data-delay="2">
+      <span class="callout__ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 21 19H3z"/><path d="M12 9.5v4M12 16.4h.01"/></svg>
+      </span>
+      <div>
+        <h3>First launch &amp; the Gatekeeper note</h3>
+        <p>
+          PackageHunter is <strong>ad-hoc signed</strong> for now — it is <em>not yet notarized</em> with a
+          paid Apple Developer ID, so macOS will warn on first launch. That is a signing-identity warning,
+          not a malware verdict. Right-click the app → <strong>Open</strong> → <strong>Open</strong>, once.
+          The one-line installer does this for you.
+        </p>
+        <p class="callout__small">
+          Why it&rsquo;s safe: the entire source is MIT-licensed and auditable, there are no accounts, no
+          analytics and no telemetry, the database is a local SwiftData store, and you can verify your
+          download against the <code>.sha256</code> file published next to the DMG.
+        </p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section section--alt" id="faq">
+  <div class="wrap wrap--narrow">
+    <header class="section__head">
+      <p class="eyebrow eyebrow--center reveal"><span class="dot"></span> FAQ</p>
+      <h2 class="section__title reveal" data-delay="1">Questions worth asking.</h2>
+    </header>
+
+    <div class="faq" id="faqList">
+      <details class="faq__item reveal">
+        <summary>Is my data sent anywhere?<span class="faq__mark" aria-hidden="true"></span></summary>
+        <div class="faq__body"><p>No analytics, ever. PackageHunter scans fixed, known folders on your Mac — never your shell <code>PATH</code> — and stores everything locally. Network calls happen only for update checks and release notes, plus Ask AI <em>if you turn it on</em>, and then only the redacted context shown under “What’s shared.”</p></div>
+      </details>
+      <details class="faq__item reveal" data-delay="1">
+        <summary>Can Ask AI delete or update things by itself?<span class="faq__mark" aria-hidden="true"></span></summary>
+        <div class="faq__body"><p>No. It has read-only lookup tools and no execution ability. Suggestions appear as buttons that run PackageHunter&rsquo;s normal confirmed flows.</p></div>
+      </details>
+      <details class="faq__item reveal" data-delay="2">
+        <summary>Why macOS 26 only?<span class="faq__mark" aria-hidden="true"></span></summary>
+        <div class="faq__body"><p>PackageHunter is built with the newest SDK and Liquid Glass design language, and its on-device AI provider (Apple Foundation Models) requires macOS 26. On-device AI is optional — every other provider works too — but the app itself targets 26+.</p></div>
+      </details>
+      <details class="faq__item reveal" data-delay="3">
+        <summary>Does it work on Intel Macs?<span class="faq__mark" aria-hidden="true"></span></summary>
+        <div class="faq__body"><p>The release DMG is built for Apple silicon. On Intel (and for the latest code), build from source with <code>./build.sh</code>.</p></div>
+      </details>
+      <details class="faq__item reveal" data-delay="4">
+        <summary>What if I have two “node”s or two “npm”s?<span class="faq__mark" aria-hidden="true"></span></summary>
+        <div class="faq__body"><p>That&rsquo;s normal — fnm vs. Homebrew, for example. PackageHunter keeps them as separate installs and explains the difference, including which Node runs a given package.</p></div>
+      </details>
+      <details class="faq__item reveal" data-delay="5">
+        <summary>What exactly does it scan?<span class="faq__mark" aria-hidden="true"></span></summary>
+        <div class="faq__body"><p>A fixed set of known locations: npm and Bun global roots, Homebrew prefixes, <code>~/.cargo/bin</code>, <code>uv</code> tool and interpreter directories, pyenv/mise/asdf shims, Swift checkouts, and the usual macOS binary and application folders. Your <code>PATH</code> is never read or modified.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="section cta">
+  <div class="cta__bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="cta__inner reveal">
+      <h2>Every package on your Mac,<br />finally in one place.</h2>
+      <p>Free, open source, MIT licensed. Built in spare time.</p>
+      <div class="cta__row">
+        <a class="btn btn--primary btn--lg" href="#install">Download for Mac</a>
+        <a class="btn btn--glass btn--lg" href="https://ko-fi.com/jwhijazi" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v9a6 6 0 0 1-12 0z"/><path d="M6 8H3.5v2A3.5 3.5 0 0 0 7 13.5M18 8h2.5v2A3.5 3.5 0 0 1 17 13.5"/></svg>
+          Buy me a coffee
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div class="footer__brand">
+      <a class="brand" href="#hero" aria-label="PackageHunter home">
+        <span class="brand__mark" aria-hidden="true">
+          <img src="img/app-icon.png" alt="" width="26" height="26" />
+        </span>
+        <span class="brand__text">Package<span>Hunter</span></span>
+      </a>
+      <p>Every package on your Mac, in one place — update it, remove it, or ask AI about it.</p>
+    </div>
+
+    <nav class="footer__cols" aria-label="Footer">
+      <div>
+        <h4>Product</h4>
+        <a href="#sources">Sources</a>
+        <a href="#coverage">Coverage</a>
+        <a href="#ai">Ask AI</a>
+        <a href="#features">Features</a>
+      </div>
+      <div>
+        <h4>Get it</h4>
+        <a href="#install">Install</a>
+        <a href="https://github.com/jwhijazi/packagehunter/releases/latest" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/jwhijazi/packagehunter" target="_blank" rel="noopener">Source code</a>
+        <a href="https://github.com/jwhijazi/packagehunter/issues" target="_blank" rel="noopener">Report an issue</a>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <a href="https://github.com/jwhijazi/packagehunter/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+        <a href="https://ko-fi.com/jwhijazi" target="_blank" rel="noopener">Support development</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </nav>
+  </div>
+
+  <div class="wrap footer__bottom">
+    <p>MIT licensed · Copyright © 2026 jwhijazi · Built with SwiftUI for macOS 26.</p>
+    <p class="footer__note">No accounts. No analytics. No telemetry.</p>
+  </div>
+</footer>
+
+<script src="js/main.js?v=1"></script>
+</body>
+</html>
